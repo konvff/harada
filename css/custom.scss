@@ -779,6 +779,7 @@ header.main-header .header-sticky.active {
   background-position: top center;
   background-size: 100% auto;
   padding: 180px 0;
+  margin-top: 40px;
   overflow: clip;
 }
 
@@ -2460,8 +2461,8 @@ header.main-header .header-sticky.active {
 .mission-vison-item {
   display: flex;
   border-bottom: 1px solid var(--divider-color);
-  margin-bottom: 40px;
-  padding-bottom: 40px;
+  margin-bottom: 30px;
+  padding-bottom: 30px;
 }
 
 .mission-vison-item:last-child {
@@ -2472,8 +2473,8 @@ header.main-header .header-sticky.active {
 
 .mission-vison-item .icon-box {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
   background-color: var(--primary-color);
   border-radius: 50%;
   display: flex;
@@ -2504,7 +2505,7 @@ header.main-header .header-sticky.active {
 .mission-vison-item .icon-box img {
   position: relative;
   width: 100%;
-  max-width: 34px;
+  max-width: 24px;
   z-index: 1;
 }
 
@@ -2762,7 +2763,6 @@ header.main-header .header-sticky.active {
 }
 
 .journey-item {
-  width: calc(50% - 15px);
   display: flex;
   align-items: center;
 }
@@ -6257,4 +6257,9 @@ header.main-header .header-sticky.active {
   .error-page-image img {
     max-width: 80%;
   }
+}
+
+.list-style-check {
+  margin-top: 20px !important;
+  padding-left: 25px;
 }
