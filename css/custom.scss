@@ -3,10 +3,10 @@
 /************************************/
 
 :root {
-  --primary-color: #876664;
-  --secondary-color: #e9dcdc7c;
+  --primary-color: #dda09e;
+  --secondary-color: #fff2f1;
   --text-color: #69615d;
-  --accent-color: #B79492;
+  --accent-color: #fc7b77;
   --white-color: #ffffff;
   --divider-color: #cd5f371a;
   --dark-divider-color: #ffffff1a;
@@ -1271,6 +1271,14 @@ header.main-header .header-sticky.active {
 
 .what-we-do {
   padding: 100px 0;
+  position: relative;
+   .v3 {
+    position: absolute;
+    bottom:0px;
+    left: 100px;
+    height: 120px;
+    z-index: 1;
+  }
 }
 
 .what-we-image-1 {
@@ -1630,7 +1638,14 @@ header.main-header .header-sticky.active {
 /************************************/
 
 .how-it-work {
+  position: relative;
   padding: 100px 0;
+  .v1 {
+    position: absolute;
+    right: 100px;
+    bottom: 0;
+    z-index: 1;
+  }
 }
 
 .how-work-content {
@@ -2021,7 +2036,7 @@ header.main-header .header-sticky.active {
   right: 0;
   background: linear-gradient(
     180deg,
-    #B79492 0%,
+    #b79492 0%,
     rgba(255, 233, 224, 0) 97.53%
   );
   border-radius: 999px 999px 0 0;
@@ -2448,7 +2463,15 @@ header.main-header .header-sticky.active {
   background-repeat: no-repeat;
   background-position: top center;
   background-size: 100% auto;
+  position: relative;
   padding: 100px 0;
+  .v2 {
+    position: absolute;
+    bottom:0px;
+    left: 80px;
+    height: 180px;
+    z-index: 1;
+  }
 }
 
 .our-approach-body {
@@ -2905,6 +2928,7 @@ header.main-header .header-sticky.active {
 }
 
 .our-faqs {
+  position: relative;
   padding: 100px 0;
 }
 
@@ -5036,6 +5060,7 @@ header.main-header .header-sticky.active {
 
   .our-approach {
     padding: 50px 0;
+    position: relative;
   }
 
   .our-approach-content {
