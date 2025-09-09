@@ -1272,9 +1272,9 @@ header.main-header .header-sticky.active {
 .what-we-do {
   padding: 100px 0;
   position: relative;
-   .v3 {
+  .v3 {
     position: absolute;
-    bottom:0px;
+    bottom: 0px;
     left: 100px;
     height: 120px;
     z-index: 1;
@@ -2467,7 +2467,7 @@ header.main-header .header-sticky.active {
   padding: 100px 0;
   .v2 {
     position: absolute;
-    bottom:0px;
+    bottom: 0px;
     left: 80px;
     height: 180px;
     z-index: 1;
@@ -6288,4 +6288,54 @@ header.main-header .header-sticky.active {
 .list-style-check {
   margin-top: 20px !important;
   padding-left: 25px;
+}
+
+@media only screen and (max-width: 1400px) {
+  .what-we-do .v3 {
+    height: 100px;
+    left: 40%;
+  }
+  .our-approach .v2 {
+    height: 100px;
+    left: 0px;
+  }
+  .how-it-work .v1 {
+    height: 140px;
+    right: 50px;
+  }
+}
+
+@media only screen and (max-width: 786px) {
+  .what-we-do {
+    padding-bottom: 120px !important;
+    .v3 {
+      left: 20px;
+    }
+  }
+  .our-approach {
+    padding-bottom: 120px !important;
+    .v2 {
+      height: 100px;
+      left: auto;
+      right: 20px;
+      bottom: 10px;
+    }
+  }
+  .how-it-work {
+    padding-bottom: 120px !important;
+    .v1 {
+      height: 100px;
+      right: 20px;
+    }
+  }
+  .our-journey-image,
+  .about-us-images,
+  .our-faqs-images,
+  .our-appointment-image,
+  .approach-image,
+  .why-choose-images,
+  .what-we-image-2 {
+    transform: scale(0.9);
+    transform-origin: bottom center;
+  }
 }
