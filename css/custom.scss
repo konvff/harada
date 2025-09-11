@@ -779,7 +779,6 @@ header.main-header .header-sticky.active {
   background-position: top center;
   background-size: 100% auto;
   padding: 180px 0;
-  margin-top: 40px;
   overflow: clip;
 }
 
@@ -1566,9 +1565,9 @@ header.main-header .header-sticky.active {
 
 .years-experience-text {
   position: absolute;
-  right: -68px;
-  bottom: 110px;
-  transform: rotate(-90deg);
+  right: 12px;
+  bottom: 35px;
+  transform: rotate(-0deg);
   writing-mode: vertical-rl;
 }
 
@@ -6338,5 +6337,25 @@ header.main-header .header-sticky.active {
   .what-we-image-2 {
     transform: scale(0.9);
     transform-origin: bottom center;
+  }
+}
+
+.header {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  img {
+    height: 40px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .header {
+    height: 50px;
+    img {
+      height: 30px;
+    }
   }
 }
