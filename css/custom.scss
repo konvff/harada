@@ -6284,7 +6284,388 @@ header.main-header .header-sticky.active {
     max-width: 80%;
   }
 }
+.hero-hearing-aids {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  overflow: hidden;
+}
 
+.hearing-aids-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.hearing-aid {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 
+    0 0 30px rgba(74, 144, 226, 0.6),
+    0 0 60px rgba(74, 144, 226, 0.4),
+    0 0 90px rgba(74, 144, 226, 0.2);
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.hearing-aid::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #4A90E2, #7B68EE, #FF6B6B, #4ECDC4);
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hearing-aid:hover::before {
+  opacity: 1;
+  animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hearing-aid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: brightness(1.1) contrast(1.1);
+}
+
+.hearing-aid-1 {
+  top: 15%;
+  left: 15%;
+  transform: translate(-50%, -50%);
+}
+
+.hearing-aid-2 {
+  top: 15%;
+  right: 15%;
+  transform: translate(50%, -50%);
+}
+
+.hearing-aid-3 {
+  bottom: 15%;
+  left: 15%;
+  transform: translate(-50%, 50%);
+}
+
+.hearing-aid-4 {
+  bottom: 15%;
+  right: 15%;
+  transform: translate(50%, 50%);
+}
+
+/* Sound Wave Effects */
+.sound-wave {
+  position: absolute;
+  border: 2px solid rgba(74, 144, 226, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sound-wave-1 {
+  width: 120px;
+  height: 120px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sound-wave-2 {
+  width: 180px;
+  height: 180px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sound-wave-3 {
+  width: 240px;
+  height: 240px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Particle Effects */
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #4A90E2, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Central Amplification Core */
+.amplification-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(74, 144, 226, 0.8), rgba(74, 144, 226, 0.2));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 
+    0 0 20px rgba(74, 144, 226, 0.8),
+    inset 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Energy Beams */
+.energy-beam {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #4A90E2, transparent);
+  top: 50%;
+  left: 50%;
+  transform-origin: left center;
+  opacity: 0;
+}
+
+/* Floating Text */
+.floating-text {
+  position: absolute;
+  color: #4A90E2;
+  font-weight: bold;
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0;
+  text-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-hearing-aids {
+    height: 400px;
+    margin-top: 30px;
+  }
+  
+  .hearing-aid {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .amplification-core {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .sound-wave-1 { width: 100px; height: 100px; }
+  .sound-wave-2 { width: 140px; height: 140px; }
+  .sound-wave-3 { width: 180px; height: 180px; }
+}
+ .hero-hearing-aids {
+        position: relative;
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1000px;
+        overflow: hidden;
+      }
+      
+      .hearing-aids-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform-style: preserve-3d;
+      }
+      
+      .hearing-aid {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 
+          0 0 30px rgba(74, 144, 226, 0.6),
+          0 0 60px rgba(74, 144, 226, 0.4),
+          0 0 90px rgba(74, 144, 226, 0.2);
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+        cursor: pointer;
+      }
+      
+      .hearing-aid::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #4A90E2, #7B68EE, #FF6B6B, #4ECDC4);
+        border-radius: 50%;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .hearing-aid:hover::before {
+        opacity: 1;
+        animation: rotate 2s linear infinite;
+      }
+      
+      @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .hearing-aid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        filter: brightness(1.1) contrast(1.1);
+      }
+      
+      .hearing-aid-1 {
+        top: 15%;
+        left: 15%;
+        transform: translate(-50%, -50%);
+      }
+      
+      .hearing-aid-2 {
+        top: 15%;
+        right: 15%;
+        transform: translate(50%, -50%);
+      }
+      
+      .hearing-aid-3 {
+        bottom: 15%;
+        left: 15%;
+        transform: translate(-50%, 50%);
+      }
+      
+      .hearing-aid-4 {
+        bottom: 15%;
+        right: 15%;
+        transform: translate(50%, 50%);
+      }
+      
+      /* Sound Wave Effects */
+      .sound-wave {
+        position: absolute;
+        border: 2px solid rgba(74, 144, 226, 0.3);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      
+      .sound-wave-1 {
+        width: 120px;
+        height: 120px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      
+      .sound-wave-2 {
+        width: 180px;
+        height: 180px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      
+      .sound-wave-3 {
+        width: 240px;
+        height: 240px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      
+      /* Particle Effects */
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: radial-gradient(circle, #4A90E2, transparent);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      
+      /* Central Amplification Core */
+      .amplification-core {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 60px;
+        height: 60px;
+        background: radial-gradient(circle, rgba(74, 144, 226, 0.8), rgba(74, 144, 226, 0.2));
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 
+          0 0 20px rgba(74, 144, 226, 0.8),
+          inset 0 0 20px rgba(255, 255, 255, 0.3);
+      }
+      
+      /* Energy Beams */
+      .energy-beam {
+        position: absolute;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #4A90E2, transparent);
+        top: 50%;
+        left: 50%;
+        transform-origin: left center;
+        opacity: 0;
+      }
+      
+      /* Floating Text */
+      .floating-text {
+        position: absolute;
+        color: #4A90E2;
+        font-weight: bold;
+        font-size: 14px;
+        pointer-events: none;
+        opacity: 0;
+        text-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+      }
+      
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .hero-hearing-aids {
+          height: 400px;
+          margin-top: 30px;
+        }
+        
+        .hearing-aid {
+          width: 70px;
+          height: 70px;
+        }
+        
+        .amplification-core {
+          width: 40px;
+          height: 40px;
+        }
+        
+        .sound-wave-1 { width: 100px; height: 100px; }
+        .sound-wave-2 { width: 140px; height: 140px; }
+        .sound-wave-3 { width: 180px; height: 180px; }
+      }
 .list-style-check {
   margin-top: 20px !important;
   padding-left: 25px;
