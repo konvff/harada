@@ -6295,6 +6295,7 @@ header.main-header .header-sticky.active {
 
 .hearing-aids-container {
   position: relative;
+  transform: scale(1.3);
   width: 100%;
   height: 100%;
   display: flex;
@@ -6626,6 +6627,12 @@ header.main-header .header-sticky.active {
   border-radius: 50%;
   transform: translate(-50%, -50%);
   box-shadow: 0 0 20px #fc7b77, inset 0 0 20px rgba(255, 255, 255, 0.3);
+img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 100px;
+}
 }
 
 /* Energy Beams */
