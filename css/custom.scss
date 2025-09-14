@@ -890,6 +890,7 @@ header.main-header .header-sticky.active {
   position: relative;
   z-index: 2;
   h3,h1,p, span {
+    letter-spacing: 2px;
     background: var( --secondary-color);
     color: var(--primary-color) !important;
   }
