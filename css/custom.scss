@@ -1,3 +1,5 @@
+@import url("https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css");
+
 /************************************/
 /*** 	 01. Global Variables	  ***/
 /************************************/
@@ -891,9 +893,12 @@ header.main-header .header-sticky.active {
   align-content: center;
   position: relative;
   z-index: 2;
-  h3,h1,p, span {
+  h3,
+  h1,
+  p,
+  span {
     letter-spacing: 2px;
-    background: var( --secondary-color);
+    background: var(--secondary-color);
     color: var(--primary-color) !important;
   }
 }
@@ -1595,8 +1600,8 @@ header.main-header .header-sticky.active {
   display: flex;
   align-items: center;
   border-top: 1px solid var(--divider-color);
-  margin-top: 40px;
-  padding-top: 40px;
+  margin-top: 20px;
+  padding-top: 20px;
 }
 
 .why-choose-contact-item .icon-box {
@@ -2428,6 +2433,7 @@ header.main-header .header-sticky.active {
   background-position: center center;
   background-size: 100% auto;
   padding: 130px 0;
+  margin-top: 60px;
 }
 
 .page-header-box {
@@ -2463,6 +2469,7 @@ header.main-header .header-sticky.active {
 
 .page-header-box ol .breadcrumb-item + .breadcrumb-item::before {
   color: var(--white-color);
+  content: none;
 }
 
 .our-approach {
@@ -3065,7 +3072,6 @@ header.main-header .header-sticky.active {
   opacity: 1;
   transition: opacity 0.35s ease;
 }
-
 
 /************************************/
 /***    18. Services Page css	  ***/
@@ -4337,7 +4343,7 @@ header.main-header .header-sticky.active {
 }
 
 .contact-info-item {
-  width: calc(33.33% - 20px);
+  width: calc(50% - 20px);
   background: var(--secondary-color);
   border-radius: 20px;
   padding: 30px;
@@ -4353,6 +4359,11 @@ header.main-header .header-sticky.active {
   align-items: center;
   justify-content: center;
   margin-bottom: 30px;
+  i {
+    font-size: 24px;
+    color: #fff;
+    z-index: 9999;
+  }
 }
 
 .contact-info-item .icon-box::before {
@@ -4432,8 +4443,9 @@ header.main-header .header-sticky.active {
 
 .google-map-iframe {
   height: 100%;
-  border-radius: 0 40px 40px 0;
+  border-radius: 30px;
   overflow: hidden;
+  height: 500px;
 }
 
 .google-map-iframe iframe {
@@ -5073,9 +5085,16 @@ header.main-header .header-sticky.active {
   }
 
   .page-header {
+    margin-top: 0px;
     padding: 60px 0;
   }
 
+  .about-us-body {
+    margin-bottom: 30px;
+  }
+  .contact-section .about-experience-image {
+    width: calc(40% - 15px) !important;
+  }
   .page-header-box h1 {
     font-size: 45px;
   }
@@ -5627,7 +5646,7 @@ header.main-header .header-sticky.active {
 
   .google-map-iframe {
     height: auto;
-    border-radius: 0 0 26px 26px;
+    border-radius: 20px;
   }
 
   .google-map-iframe iframe {
@@ -6649,12 +6668,12 @@ header.main-header .header-sticky.active {
   border-radius: 50%;
   transform: translate(-50%, -50%);
   box-shadow: 0 0 20px #fc7b77, inset 0 0 20px rgba(255, 255, 255, 0.3);
-img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 100px;
-}
+  img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 100px;
+  }
 }
 
 /* Energy Beams */
@@ -6782,5 +6801,18 @@ img {
     img {
       height: 30px;
     }
+  }
+}
+.contact-section {
+  .qr-code {
+    img {
+      aspect-ratio: auto !important;
+    }
+  }
+  .about-experience-list {
+    width: calc(60% - 15px);
+  }
+  .about-experience-image {
+    width: calc(30% - 15px);
   }
 }
