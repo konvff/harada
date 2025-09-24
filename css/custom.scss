@@ -1147,6 +1147,38 @@ header.main-header .header-sticky.active {
   margin-right: 10px;
 }
 
+.our-journey .journey-cards{ position:relative; margin-top:16px; height:280px; width:100%; max-width:900px; margin-left:auto; margin-right:auto }
+.our-journey .journey-card{ position:absolute; top:0; left:50%; width:min(640px, 90%); transform:translate(-50%, 0); background:var(--white-color); color:var(--primary-color); border-radius:16px; box-shadow:0 16px 36px rgba(0,0,0,0.08); overflow:hidden; display:flex; gap:16px; align-items:center; padding:14px; }
+.our-journey .journey-card-media{ width:28%; border-radius:12px; overflow:hidden }
+.our-journey .journey-card-media img{ width:100%; height:100%; object-fit:cover; display:block }
+.our-journey .journey-card-body{ width:72% }
+.our-journey .journey-card-body h3{ font-size:18px; line-height:1.4; color:var(--primary-color); margin:0 }
+.our-journey .journey-card{ transition: box-shadow .3s ease, transform .3s ease, opacity .3s ease }
+.our-journey .journey-card.active{ box-shadow:0 24px 48px rgba(0,0,0,0.12); transform:translate(-50%, -2px) scale(1.01); opacity:1; pointer-events:auto }
+.our-journey .journey-card:not(.active){ opacity:0; pointer-events:none }
+@media(max-width: 991px){
+  .our-journey .journey-cards{ height:240px }
+  .our-journey .journey-card{ flex-direction:column; text-align:center; padding:12px; width:92% }
+  .our-journey .journey-card-media, .our-journey .journey-card-body{ width:100% }
+}
+
+/* Journey dots */
+.our-journey .journey-dots{ display:flex; gap:10px; justify-content:center; margin-top:16px }
+.our-journey .journey-dot{ width:10px; height:10px; border-radius:50%; background:rgba(252,123,119,0.35); border:none; padding:0; cursor:pointer; transition:transform .2s ease, background .2s ease }
+.our-journey .journey-dot.active{ background:#fc7b77; transform:scale(1.2) }
+/* Responsive sizing tweaks */
+@media(max-width: 1200px){
+  .our-journey .journey-cards{ height:380px }
+}
+@media(max-width: 768px){
+  .our-journey .journey-cards{ height:320px }
+}
+
+/* Our Journey layout centering within pink background */
+.our-journey .row.align-items-center{ display:flex; justify-content:center }
+.our-journey .col-lg-6{ flex:0 0 100%; max-width:100% }
+.our-journey .our-journey-image{ display:none }
+.our-journey .our-journey-content{ margin-left:auto; margin-right:auto }
 .about-contact-box .icon-box i {
   font-size: 22px;
   color: var(--accent-color);
