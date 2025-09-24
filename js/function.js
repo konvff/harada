@@ -339,4 +339,99 @@
 		});
 	}
 	
+	/* Our Journey - Scrollable Cards */
+	(function initOurJourneyCards(){
+		var $section = $('.our-journey');
+		if(!$section.length || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+		gsap.registerPlugin(ScrollTrigger);
+
+		var $listItems = $section.find('.our-journey-list li');
+		var $images = $section.find('.our-journey-image .journey-img figure img');
+		if(!$listItems.length || !$images.length) return;
+
+		// Build cards container (place BEFORE the paragraph block on all devices)
+		var $cardsWrap = $('<div class="journey-cards"></div>');
+		var $content = $section.find('.our-journey-content');
+		var $paragraphBlock = $section.find('.our-journey-body');
+		if($paragraphBlock.length){
+			$paragraphBlock.first().before($cardsWrap);
+		} else {
+			$content.append($cardsWrap);
+		}
+
+		$listItems.each(function(index, li){
+			var title = $(li).text();
+			var mapIdx = parseInt($(li).attr('data-image'));
+			var imgIdx = !isNaN(mapIdx) && mapIdx>0 && mapIdx<= $images.length ? (mapIdx-1) : (index % $images.length);
+			var imgSrc = $($images.get(imgIdx)).attr('src');
+			var card = $(
+				'<div class="journey-card">\
+					<div class="journey-card-media"><img src="'+imgSrc+'" alt=""/></div>\
+					<div class="journey-card-body"><h3>'+title+'</h3></div>\
+				</div>'
+			);
+			$cardsWrap.append(card);
+		});
+
+		// Hide original list and grid images
+		$section.find('.our-journey-list').hide();
+		$section.find('.our-journey-image').hide();
+
+		var cards = $cardsWrap.find('.journey-card').toArray();
+		// Build progress dots
+		var $dots = $('<div class="journey-dots" aria-label="progress"></div>');
+		cards.forEach(function(_, i){ $dots.append('<button type="button" class="journey-dot" aria-label="step '+(i+1)+'"></button>'); });
+		$section.find('.our-journey-content').append($dots);
+		var dots = $dots.find('.journey-dot').toArray();
+
+		// Initial states (stacked)
+		cards.forEach(function(card, idx){
+			gsap.set(card, {opacity: idx===0 ? 1 : 0, y: 0, scale: idx===0 ? 1 : 0.98, zIndex: idx===0 ? 3 : 1});
+		});
+		$(cards[0]).addClass('active');
+		$(dots[0]).addClass('active');
+
+		var total = cards.length;
+		var tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: $section[0],
+				start: 'top top',
+				end: '+=' + Math.max(1200, total*350),
+				pin: true,
+				scrub: 1,
+				snap: { snapTo: 1/Math.max(1,total-1), duration:0.2, ease:'power1.out' }
+			}
+		});
+
+		cards.forEach(function(card, i){
+			var step = i*1;
+			// class and z-index change
+			tl.add(function(){
+				cards.forEach(function(c, idx){
+					if(idx === i){ $(c).addClass('active'); } else { $(c).removeClass('active'); }
+					if(dots[idx]){ if(idx===i){ $(dots[idx]).addClass('active'); } else { $(dots[idx]).removeClass('active'); } }
+				});
+			}, step);
+			// bring this card forward
+			tl.to(card, {opacity:1, scale:1, zIndex:3, duration:0.45, ease:'power2.out'}, step);
+			// push previous back
+			if(i>0){
+				var prev = cards[i-1];
+				tl.to(prev, {opacity:0, scale:0.98, zIndex:1, duration:0.4, ease:'power1.out'}, step);
+			}
+		});
+
+		// Click-to-jump
+		dots.forEach(function(dot, idx){
+			$(dot).on('click', function(){
+				var st = tl.scrollTrigger;
+				if(!st) return;
+				var rel = idx / Math.max(1, (total-1));
+				var newY = st.start + rel * (st.end - st.start);
+				st.scroll(newY);
+			});
+		});
+	})();
+
+	
 })(jQuery);
